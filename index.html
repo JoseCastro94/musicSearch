@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buscador de archivos</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col items-center py-12 px-6">
+
+  <div class="bg-white shadow-2xl rounded-[2rem] p-12 w-full max-w-[1400px] border border-slate-200">
+    <div class="mb-8 text-center">
+      <h2 class="text-3xl sm:text-4xl font-semibold text-slate-900 flex flex-col sm:flex-row items-center justify-center gap-3">
+        <span class="inline-flex items-center gap-3 text-blue-600">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          Buscador de Musica
+        </span>
+      </h2>
+      <p class="mt-3 max-w-2xl mx-auto text-sm sm:text-base text-slate-500">
+        Busca rápidamente dentro de tu carpeta seleccionada y reproduce archivos de audio directamente desde el navegador.
+      </p>
+    </div>
+
+    <div class="grid sm:grid-cols-[1.5fr_1fr] gap-6 items-end mb-8">
+      <div>
+        <label for="textoBuscado" class="block text-sm font-semibold text-slate-700 mb-2">
+          Texto a buscar
+        </label>
+        <div class="relative">
+          <span class="pointer-events-none absolute inset-y-0 left-4 flex items-center text-slate-400">
+            <i class="fa-solid fa-search"></i>
+          </span>
+          <input id="textoBuscado" type="text" placeholder="Ejemplo: reporte"
+            class="w-full border border-slate-300 rounded-2xl py-3 pl-12 pr-4 shadow-sm focus:border-blue-400 focus:ring-2 focus:ring-blue-100 bg-slate-50 text-slate-900">
+        </div>
+      </div>
+
+      <div class="flex justify-center sm:justify-end">
+        <button id="seleccionarCarpeta"
+          class="inline-flex items-center justify-center gap-2 rounded-2xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-200/50 transition hover:bg-blue-700">
+          <i class="fa-solid fa-folder-open"></i>
+          <span>Seleccionar carpeta</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mt-6 border-t border-slate-200 pt-6">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between mb-4">
+        <div>
+          <p id="infoArchivos" class="text-sm text-slate-500"></p>
+        </div>
+        <div class="text-sm text-slate-400">
+          <span class="inline-flex items-center gap-2"><i class="fa-solid fa-circle-info"></i> Resultados en vivo</span>
+        </div>
+      </div>
+      <div class="overflow-x-auto rounded-3xl shadow-[0_20px_60px_rgba(15,23,42,0.08)]">
+        <table class="min-w-full divide-y divide-slate-200 bg-white">
+          <thead class="bg-slate-100 text-slate-700">
+            <tr>
+              <th class="px-4 py-3 text-left text-sm font-semibold uppercase">#</th>
+              <th class="px-4 py-3 text-left text-sm font-semibold uppercase">Archivo</th>
+              <th class="px-4 py-3 text-left text-sm font-semibold uppercase">Ruta</th>
+              <th class="px-4 py-3 text-left text-sm font-semibold uppercase">Acción</th>
+            </tr>
+          </thead>
+          <tbody id="resultados" class="divide-y divide-slate-200 bg-white">
+            <tr>
+              <td colspan="4" class="text-center text-slate-500 py-5">No hay resultados.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
